@@ -25,7 +25,10 @@ Variants: skip TESTS for a spike; add [PERF BUDGET] for production."""
 def main() -> None:
     # Self-check gate (entry.txt must be UTF-8, 1-1000 chars, not blank).
     assert ENTRY and ENTRY.strip(), "entry must not be blank"
-    assert 1 <= len(ENTRY) <= 1000, "entry must be 1-1000 characters"
+    # Report the actual length on failure so a near-limit entry is easy to trim.
+    assert 1 <= len(ENTRY) <= 1000, (
+        f"entry must be 1-1000 characters, got {len(ENTRY)}"
+    )
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     output_path = os.path.join(output_dir, "entry.txt")
     os.makedirs(output_dir, exist_ok=True)
